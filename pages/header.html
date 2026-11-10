@@ -1,562 +1,22 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OPNatation Header Component</title>
-
-  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAAXNSR0IB2cksfwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAcVQTFRFAAAAtq6uzMjI5OTj6ejn7erp7evr7+3t7uzt7uzs6+np5+blwLu5komHycbG5uTk9PLy+/v6/f39/v7+/v39/v39+/v77evr1NDO7uvs9PLz9vT09PPz8u/w7OrpwLu5saus7evr8vDw8/Ly8vHx8vHw8/Ly7evr3NnYy8XF7Orq9vX1/Pz8/////f399fPz9/b2/fz8//7+/f389vX0vLe06ubm+/v7/f39/v39/v39/f399vX1wLy47+3t+fn59/f28/Hy/v7+/fz85+Pi9vT0/f39/v7++vn53tzc+/v75+bk+vn5/f387+zs4t/g/Pz8/f396ujm+vn5+vn4ysLD19PR/Pv7+vn51tTT7+3s+Pb2+vr5+/r62tXV/Pz8/////f399fPz9/b2/fz8//7+/f389vX0vLe06ubm+/v7/f39/v39/v39/f399vX1wLy47+3t+fn59/f28/Hy/v7+/fz85+Pi9vT0/f39/v7++vn53tzc+/v75+bk+vn5/f387+zs4t/g/Pz8/f396ujm+vn5+vn4ysLD19PR/Pv7+vn51tTT7+3s+Pb2+vr5+/r62tXV/Pz89vX0ta6s7uvq/f38+Pf3ioSD9vX1/v7+8vDv6OXl/fz89fX07uvr/v7+/Pz8+/v7/Pz87+3s9/b2///++fj39PPy+vj4/f396Obl9/b1/v7++/r6+/v6+vn58e/vsKmp8/Ly9vX11dDP+/r64uDh8vDx9/b3/Pv7/Pz8/Pz8+/v79/X28vHx4t/g4d3d9vX29vT17uztu7W3xcDBy8bIz8nLx8LE8NCLLgAAAJd0Uk5TAAASFhUUFBQUFBQVEQIYRpni7+7u79pXJj1bZmFFGQABHiIiIiIhFgIBHHjk/+w/fOn+8HkAJ+v8+/zxigAryJJX/OcOZf//1hPnQszgTDXj8BWmtgwX281tS2XC3A/iZAEk7ZIIe/4qD/OdOv36+Ocwif9vNZX2Mo/3zc2zQABclATTBVrB3eHg16ZKBg+hoU4ABAYFAlgR2IUAAADcSURBVHicY2QgABhHFVBLAQz8ZwKRn7Eo4IUoQChlZHyoABe5AbJCE6HgN5DLBlX2j4GRifEIxA22jIzvhBkZX0NMFWNkfPubQZLxGQOD9A6YIz1BJjOAjL7LoMLIeItBHci8xqC9Au6LSMa3zxj0ljLEXGQwYGQ8x2AMVHCKwXwOXEEq43EGK8YZmYyHGewYGQ8wODKe/MrgzNiPCIei3QxuQF3bGbwYGbcw+AI9zgD0eSNCQcPbA2Ba1J6RcRVDQDNGSLYgwqGpnpExH0tQTwJJZEcF6MKiFMAAOcqLCG9YASGAAAAAElFTkSuQmCC">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    header {
-      background-color: #1a1a2e;
-      height: 120px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid #e5e7eb;
-      position: relative;
-      z-index: 1000;
-    }
-
-    .header-wrapper {
-      width: 100%;
-      max-width: 1200px;
-      padding: 10px 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      position: relative;
-    }
-
-    .nav-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 35px;
-    }
-
-    .logo {
-      display: block;
-    }
-
-    .logo img {
-      height: 48px;
-      width: auto;
-      display: block;
-      transition: opacity 0.2s;
-    }
-
-    .logo img:hover {
-      opacity: 0.85;
-    }
-
-    .nav-item {
-      position: relative;
-    }
-
-    .nav-item > a {
-      color: #e5e7eb;
-      text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
-      transition: color 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 0;
-      white-space: nowrap;
-    }
-
-    .nav-item > a:hover {
-      color: #e8f0fe;
-    }
-
-    .nav-item.has-dropdown > a::after {
-      content: '▾';
-      font-size: 0.75rem;
-      transition: transform 0.2s;
-      color: #888;
-    }
-
-    .nav-item.has-dropdown:hover > a::after {
-      transform: rotate(180deg);
-    }
-
-    .dropdown {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: #1a1a2e;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      min-width: 200px;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      padding-top: 10px;
-    }
-
-    .nav-item:hover .dropdown {
-      display: flex;
-    }
-
-    .dropdown a {
-      color: #e5e7eb;
-      text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: 0.85rem;
-      padding: 12px 18px;
-      transition: background 0.2s, color 0.2s;
-      border-bottom: 1px solid rgba(229, 231, 235, 0.1);
-      text-align: center;
-    }
-
-    .dropdown a:last-child {
-      border-bottom: none;
-    }
-
-    .dropdown a:hover {
-      background-color: #e8f0fe;
-      color: #1a56db;
-    }
-
-    .cta-container {
-      position: absolute;
-      right: 40px;
-      top: 12px;
-    }
-
-    .nav-item > button.zeffy-trigger {
-      background-color: transparent;
-      color: #ffffff;
-      border: 2px solid #1a56db;
-      border-radius: 99px;
-      font-family: Arial, sans-serif;
-      font-size: 0.85rem;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 8px 22px;
-      cursor: pointer;
-      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
-    }
-
-    .nav-item > button.zeffy-trigger:hover {
-      background-color: #1a56db;
-      color: #ffffff;
-    }
-
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      position: absolute;
-      right: 40px;
-    }
-
-    .hamburger span {
-      width: 25px;
-      height: 2px;
-      background-color: white;
-      display: block;
-    }
-
-    @media (max-width: 700px) {
-      header {
-        height: 70px;
-      }
-
-      .hamburger { display: flex; }
-
-      .header-wrapper {
-        flex-direction: row;
-        justify-content: space-between;
-        padding: 0 25px;
-        gap: 0;
-      }
-
-      .logo img {
-        height: 36px;
-      }
-
-      .nav-container {
-        display: none;
-        flex-direction: column;
-        align-items: flex-start;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background-color: #1a1a2e;
-        padding: 10px 40px 30px 40px;
-        border-bottom: 1px solid #e5e7eb;
-        max-height: calc(100vh - 70px);
-        overflow-y: auto;
-      }
-
-      .nav-container.open {
-        display: flex;
-      }
-
-      nav {
-        flex-direction: column;
-        align-items: flex-start;
-        width: 100%;
-        gap: 0;
-      }
-
-      .cta-container {
-        position: static;
-        width: 100%;
-        display: block;
-      }
-
-      .nav-item {
-        width: 100%;
-      }
-
-      .nav-item > a {
-        padding: 14px 0;
-        width: 100%;
-      }
-
-      .nav-item > button.zeffy-trigger {
-        width: 100%;
-        text-align: center;
-        margin: 15px 0 10px 0;
-        background-color: #1a56db;
-        border: none;
-      }
-
-      .dropdown {
-        position: static;
-        transform: none;
-        border: none;
-        border-left: 2px solid #e8f0fe;
-        margin-left: 15px;
-        margin-bottom: 8px;
-        border-radius: 0;
-        box-shadow: none;
-      }
-
-      .dropdown a {
-        padding: 10px 14px;
-        text-align: left;
-      }
-
-      .dropdown a:hover {
-        background-color: transparent;
-        color: #e8f0fe;
-      }
-
-      .nav-item.open .dropdown {
-        display: flex;
-      }
-    }
-
-    /* --- Custom Modal Layout Styles --- */
-    .zeffy-modal-overlay {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(26, 26, 46, 0.7);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 99999;
-      padding: 16px;
-    }
-
-    .zeffy-modal-box {
-      width: 100%;
-      max-width: 650px;
-      height: 90vh;
-      max-height: 850px;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.25);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      font-family: Arial, sans-serif;
-    }
-
-    /* Dedicated Top Title Bar */
-    .zeffy-modal-header-bar {
-      background: #1a1a2e;
-      color: #ffffff;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
-    }
-
-    .zeffy-modal-title {
-      font-size: 0.95rem;
-      font-weight: bold;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    /* Standardized Close Button */
-    .zeffy-modal-close-btn {
-      background: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-      border: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      font-size: 16px;
-      line-height: 1;
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
-    }
-
-    .zeffy-modal-close-btn:hover {
-      background: rgba(255, 255, 255, 0.35);
-    }
-
-    /* Modal Accordion & Consent Body */
-    .zeffy-modal-top {
-      background: #f5f5f5;
-      border-bottom: 1px solid #e5e7eb;
-      padding: 14px 16px;
-      flex-shrink: 0;
-    }
-
-    /* Dropdown Accordion */
-    .zeffy-record-group {
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .zeffy-record-group summary {
-      cursor: pointer;
-      list-style: none;
-      padding: 12px 16px;
-      background: #1a1a2e;
-      color: white;
-      font-weight: bold;
-      font-size: 0.88rem;
-      letter-spacing: 0.3px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-    }
-
-    .zeffy-record-group summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .zeffy-record-group summary::after {
-      content: "+";
-      font-size: 1.1rem;
-      font-weight: normal;
-      color: #e5e7eb;
-    }
-
-    .zeffy-record-group[open] summary::after {
-      content: "−";
-    }
-
-    .zeffy-content-body {
-      padding: 16px;
-      max-height: 230px;
-      overflow-y: auto;
-      border-top: 1px solid #e5e7eb;
-      font-size: 0.82rem;
-      color: #1a1a2e;
-      line-height: 1.6;
-      background: #ffffff;
-    }
-
-    .zeffy-content-body h1 {
-      font-size: 1.1rem;
-      color: #1a1a2e;
-      margin-bottom: 12px;
-      text-align: left;
-    }
-
-    .zeffy-content-body h2 {
-      font-size: 0.75rem;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #888;
-      margin-top: 14px;
-      margin-bottom: 4px;
-    }
-
-    .zeffy-content-body p {
-      margin-bottom: 6px;
-    }
-
-    .zeffy-content-body a {
-      color: #1a56db;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .zeffy-content-body a:hover {
-      text-decoration: underline;
-    }
-
-    /* Consent Bar */
-    .zeffy-consent-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 2px 4px;
-    }
-
-    .zeffy-consent-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .zeffy-consent-wrapper input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      accent-color: #1a56db;
-      cursor: pointer;
-    }
-
-    .zeffy-consent-wrapper label {
-      font-size: 0.82rem;
-      font-weight: bold;
-      color: #1a1a2e;
-      cursor: pointer;
-    }
-
-    .zeffy-badge {
-      font-size: 0.72rem;
-      padding: 2px 10px;
-      border-radius: 99px;
-      background-color: #e8f0fe;
-      color: #1a56db;
-      font-weight: normal;
-      text-transform: none;
-      letter-spacing: 0;
-      white-space: nowrap;
-    }
-
-    /* Clean Locked Placeholder Card */
-    .zeffy-locked-placeholder {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px 24px;
-      background: #f8fafc;
-      color: #64748b;
-    }
-
-    /* Logo tinted to match brand navy */
-    .zeffy-locked-logo {
-      height: 52px;
-      width: auto;
-      margin-bottom: 16px;
-      display: block;
-      filter: brightness(0) invert(11%) sepia(21%) saturate(1638%) hue-rotate(202deg) brightness(91%) contrast(93%);
-    }
-
-    .zeffy-locked-title {
-      font-size: 1rem;
-      font-weight: bold;
-      color: #1a1a2e;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .zeffy-locked-sub {
-      font-size: 0.85rem;
-      color: #888;
-      max-width: 380px;
-      line-height: 1.5;
-    }
-
-    /* Rounded Iframe Container */
-    .zeffy-iframe-wrapper {
-      flex: 1;
-      width: 100%;
-      height: 100%;
-      padding: 12px;
-      background: #ffffff;
-      display: none;
-    }
-
-    .zeffy-iframe-frame {
-      width: 100%;
-      height: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #e5e7eb;
-      background: #ffffff;
-    }
-
-    .zeffy-modal-iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-  </style>
-</head>
-<body>
-
-<header>
+<!-- En-tête commun : chargé dans chaque page par le script en bas de page.
+     Pour modifier le menu, éditez la section <nav> ci-dessous. -->
+<header class="site-header">
   <div class="header-wrapper">
-    <!-- LOGO -->
-    <a href="/index.html" class="logo">
-      <img src="/static/image-removebg-preview.png" alt="Site Logo">
+    <a href="/index.html" class="logo" aria-label="Club de natation Opti-Plus — Accueil">
+      <img src="/static/image-removebg-preview.png" alt="OP">
+      <span class="logo-text">Club de natation<strong>Opti-Plus</strong></span>
     </a>
 
-    <!-- MENU -->
     <div class="nav-container" id="nav-container">
-      <nav>
+      <nav aria-label="Navigation principale">
         <div class="nav-item has-dropdown">
-          <a href="#">Compétitions</a>
+          <button class="nav-link" aria-expanded="false">Compétitions <svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dropdown">
             <a href="/pages/Temps.html">Qualifications et records</a>
           </div>
         </div>
         <div class="nav-item has-dropdown">
-          <a href="#">Le Club</a>
+          <button class="nav-link" aria-expanded="false">Le Club <svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dropdown">
             <a href="/pages/Staff.html">Entraîneurs et CA</a>
             <a href="/pages/Galerie.html">Galerie</a>
@@ -564,59 +24,157 @@
           </div>
         </div>
         <div class="nav-item has-dropdown">
-          <a href="#">Financement</a>
+          <button class="nav-link" aria-expanded="false">Financement <svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dropdown">
             <a href="/pages/Commanditaires.html">Commanditaires</a>
             <a href="/pages/Parrains.html">Parrains</a>
           </div>
         </div>
-        <div class="nav-item">
-          <a href="/pages/boutique.html">Boutique</a>
-        </div>
+        <div class="nav-item"><a class="nav-link" href="/pages/boutique.html">Boutique</a></div>
+        <div class="nav-item"><a class="nav-link" href="/pages/Contact.html">Contact</a></div>
       </nav>
-
-      <!-- CTA BUTTON -->
-      <div class="cta-container">
-        <div class="nav-item">
-          <button class="zeffy-trigger" onclick="OuvrirZeffy()">Inscriptions</button>
-        </div>
-      </div>
+      <button class="btn zeffy-trigger" onclick="OuvrirZeffy()">Inscriptions</button>
     </div>
 
-    <!-- HAMBURGER (MOBILE) -->
-    <button class="hamburger" onclick="document.getElementById('nav-container').classList.toggle('open');">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
   </div>
 </header>
 
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.06); }
+  .site-header::after { content: ""; display: block; height: 6px; background: var(--rope) repeat-x center / 64px 8px; opacity: .9; }
+  .header-wrapper { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .logo { display: flex; align-items: center; gap: .8rem; color: #fff; text-decoration: none; }
+  .logo img { height: 2.1rem; width: auto; }
+  .logo-text { display: flex; flex-direction: column; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #9fb4cc; line-height: 1.15; padding-left: .8rem; border-left: 2px solid rgba(255,255,255,.15); }
+  .logo-text strong { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.35rem; letter-spacing: .02em; color: #fff; }
+  .nav-container { display: flex; align-items: center; gap: 1.25rem; }
+  .site-header nav { display: flex; align-items: center; gap: .15rem; }
+  .nav-item { position: relative; }
+  .nav-link { display: inline-flex; align-items: center; gap: .3rem; background: none; border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: .98rem; color: #c9d7e6; text-decoration: none; padding: .55rem .8rem; border-radius: 8px; }
+  .nav-link:hover, .nav-item:focus-within > .nav-link { color: #fff; background: var(--navy-2); }
+  .nav-link .chev { width: 1rem; height: 1rem; transition: transform .2s; }
+  .dropdown { position: absolute; top: calc(100% + .4rem); left: 0; min-width: 15rem; padding: .4rem; background: #fff; border-radius: 12px; box-shadow: 0 18px 40px -12px rgba(0,0,0,.45); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .15s, transform .15s, visibility .15s; }
+  .dropdown::before { content: ""; position: absolute; left: 0; right: 0; top: -.6rem; height: .6rem; }
+  .dropdown a { display: block; padding: .6rem .8rem; border-radius: 8px; color: var(--navy); text-decoration: none; font-weight: 600; }
+  .dropdown a:hover { background: var(--tile); color: var(--pool); }
+  .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown, .has-dropdown.open .dropdown { opacity: 1; visibility: visible; transform: none; }
+  .has-dropdown:hover .chev, .has-dropdown.open .chev { transform: rotate(180deg); }
+  .zeffy-trigger { font-size: 1.1rem; padding: .7rem 1.3rem; }
+  .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 2.75rem; height: 2.75rem; background: none; border: 2px solid rgba(255,255,255,.2); border-radius: 8px; cursor: pointer; padding: 0 .65rem; }
+  .hamburger span { height: 2px; background: #fff; border-radius: 2px; }
+
+  @media (max-width: 960px) {
+    .hamburger { display: flex; }
+    .nav-container { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--navy); padding: 1rem var(--gutter) 1.5rem; border-top: 1px solid rgba(255,255,255,.08); max-height: calc(100vh - 5rem); overflow: auto; }
+    .nav-container.open { display: flex; }
+    .site-header nav { flex-direction: column; align-items: stretch; }
+    .nav-link { width: 100%; justify-content: space-between; padding: .85rem .5rem; font-size: 1.05rem; }
+    .dropdown { position: static; opacity: 1; visibility: visible; transform: none; display: none; box-shadow: none; background: var(--navy-2); margin: 0 0 .5rem; }
+    .has-dropdown.open .dropdown { display: block; }
+    .has-dropdown:hover .dropdown { display: none; }
+    .has-dropdown.open:hover .dropdown { display: block; }
+    .dropdown a { color: #dbe6f1; }
+    .dropdown a:hover { background: rgba(255,255,255,.06); color: #fff; }
+    .zeffy-trigger { justify-content: center; margin-top: .5rem; }
+  }
+  @media (max-width: 420px) { .logo-text { display: none; } }
+
+  /* ---------- Fenêtre d'inscription (Zeffy) ---------- */
+  .zeffy-modal-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(5,14,30,.72); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 1rem; animation: zf-fade .2s ease; }
+  @keyframes zf-fade { from { opacity: 0; } }
+  .zeffy-modal-box { width: min(100%, 860px); max-height: calc(100vh - 2rem); display: flex; flex-direction: column; background: var(--paper); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); }
+  .zeffy-modal-header-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; background: var(--navy) var(--caustics); color: #fff; }
+  .zeffy-modal-header-bar::after { content: none; }
+  .zeffy-modal-title { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.6rem; text-transform: uppercase; }
+  .zeffy-modal-close-btn { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+  .zeffy-modal-close-btn:hover { background: rgba(255,255,255,.25); }
+  .zeffy-modal-top { padding: 1rem 1.25rem 0; overflow: auto; flex: none; max-height: 55vh; }
+  .zeffy-record-group { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .zeffy-record-group summary { cursor: pointer; padding: .9rem 1.1rem; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .zeffy-record-group summary::-webkit-details-marker { display: none; }
+  .zeffy-record-group summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--pool); }
+  .zeffy-record-group[open] summary::after { content: "–"; }
+  .zeffy-content-body { padding: 0 1.1rem 1.1rem; font-size: .95rem; }
+  .zeffy-content-body h1 { font-size: 1.5rem; margin: .5rem 0 1rem; }
+  .zeffy-content-body h2 { font-size: 1.15rem; margin: 1.25rem 0 .4rem; color: var(--pool); }
+  .zeffy-content-body p { margin: 0 0 .6rem; }
+  .zeffy-consent-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0; padding: .9rem 1.1rem; background: #fff; border: 2px solid var(--green); border-radius: 12px; }
+  .zeffy-consent-left { display: flex; align-items: center; gap: .7rem; font-weight: 700; }
+  .zeffy-consent-left input { width: 1.3rem; height: 1.3rem; accent-color: var(--green-dark); }
+  .zeffy-badge { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; background: var(--green); color: var(--navy); padding: .25rem .6rem; border-radius: 999px; }
+  .zeffy-locked-placeholder { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .5rem; padding: 2rem 1.5rem 2.5rem; color: var(--muted); }
+  .zeffy-locked-logo { height: 2.5rem; width: auto; filter: invert(1) brightness(.2); opacity: .5; margin-bottom: .5rem; }
+  .zeffy-locked-title { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.5rem; text-transform: uppercase; color: var(--navy); }
+  .zeffy-locked-sub { max-width: 42ch; margin: 0; }
+  .zeffy-iframe-wrapper { display: none; padding: 0 1.25rem 1.25rem; flex: 1; min-height: 0; }
+  .zeffy-iframe-frame { height: 100%; min-height: 60vh; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  .zeffy-modal-iframe { width: 100%; height: 100%; min-height: 60vh; border: 0; display: block; }
+</style>
+
 <script>
+// Menu mobile et menus déroulants (clic / clavier)
+(function () {
+  const burger = document.querySelector('.hamburger');
+  const nav = document.getElementById('nav-container');
+  if (burger) burger.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('open')));
+  document.querySelectorAll('.has-dropdown > .nav-link').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const open = !item.classList.contains('open');
+      document.querySelectorAll('.has-dropdown.open').forEach((o) => { o.classList.remove('open'); o.firstElementChild.setAttribute('aria-expanded', 'false'); });
+      item.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.has-dropdown')) document.querySelectorAll('.has-dropdown.open').forEach((o) => o.classList.remove('open'));
+  });
+
+  // Page active dans le menu
+  const here = location.pathname.toLowerCase();
+  document.querySelectorAll('.site-header a[href]').forEach((a) => {
+    if (a.getAttribute('href').toLowerCase() === here) {
+      a.setAttribute('aria-current', 'page');
+      const parent = a.closest('.has-dropdown');
+      if (parent) parent.querySelector('.nav-link').style.color = '#fff';
+    }
+  });
+
+  // Apparition douce des éléments .reveal
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { items.forEach((i) => i.classList.add('visible')); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((en, n) => {
+    if (en.isIntersecting) { setTimeout(() => en.target.classList.add('visible'), n * 70); io.unobserve(en.target); }
+  }), { threshold: 0.1 });
+  items.forEach((i) => io.observe(i));
+})();
+
+// Fenêtre d'inscription : règlements + case à cocher, puis formulaire Zeffy
 function OuvrirZeffy() {
   const overlay = document.createElement('div');
   overlay.className = 'zeffy-modal-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Inscriptions 2026-2027');
 
   const modalBox = document.createElement('div');
   modalBox.className = 'zeffy-modal-box';
 
-  // 1. DEDICATED TITLE BAR
   const headerBar = document.createElement('div');
   headerBar.className = 'zeffy-modal-header-bar';
-
   const titleSpan = document.createElement('span');
   titleSpan.className = 'zeffy-modal-title';
   titleSpan.textContent = 'Inscriptions 2026-2027';
-
   const closeBtn = document.createElement('button');
   closeBtn.className = 'zeffy-modal-close-btn';
+  closeBtn.setAttribute('aria-label', 'Fermer');
   closeBtn.innerHTML = '&times;';
-
   headerBar.appendChild(titleSpan);
   headerBar.appendChild(closeBtn);
 
-  // 2. MODAL BODY (Dropdown + Consent check)
   const topBar = document.createElement('div');
   topBar.className = 'zeffy-modal-top';
-
   topBar.innerHTML = `
     <details class="zeffy-record-group" id="zeffy-details-dropdown">
       <summary>Informations et règlements de la saison 2026-2027</summary>
@@ -697,7 +255,6 @@ function OuvrirZeffy() {
     </div>
   `;
 
-  // 3. PLACEHOLDER CARD
   const placeholder = document.createElement('div');
   placeholder.className = 'zeffy-locked-placeholder';
   placeholder.innerHTML = `
@@ -706,37 +263,31 @@ function OuvrirZeffy() {
     <p class="zeffy-locked-sub">Veuillez cocher la case ci-dessus confirmant que vous avez lu et accepté les règlements pour afficher le formulaire d'inscription.</p>
   `;
 
-  // 4. ROUNDED IFRAME FRAME
   const iframeWrapper = document.createElement('div');
   iframeWrapper.className = 'zeffy-iframe-wrapper';
-
   const iframeFrame = document.createElement('div');
   iframeFrame.className = 'zeffy-iframe-frame';
-
   const iframe = document.createElement('iframe');
   iframe.className = 'zeffy-modal-iframe';
+  iframe.title = "Formulaire d'inscription Zeffy";
   iframe.src = 'https://www.zeffy.com/fr-CA/ticketing/inscriptions-2026--2027-2';
   iframe.setAttribute('allowpaymentrequest', 'true');
   iframe.setAttribute('allowTransparency', 'true');
-
   iframeFrame.appendChild(iframe);
   iframeWrapper.appendChild(iframeFrame);
 
-  // Assemble the modal elements
   modalBox.appendChild(headerBar);
   modalBox.appendChild(topBar);
   modalBox.appendChild(placeholder);
   modalBox.appendChild(iframeWrapper);
   overlay.appendChild(modalBox);
   document.body.appendChild(overlay);
+  document.body.style.overflow = 'hidden';
 
-  // Toggle placeholder vs iframe and close dropdown on check
   const consentCheckbox = topBar.querySelector('#zeffy-consent-check');
   const detailsDropdown = topBar.querySelector('#zeffy-details-dropdown');
-
   consentCheckbox.addEventListener('change', (e) => {
     if (e.target.checked) {
-      // Closes the terms and conditions dropdown accordion automatically
       detailsDropdown.open = false;
       placeholder.style.display = 'none';
       iframeWrapper.style.display = 'block';
@@ -746,13 +297,11 @@ function OuvrirZeffy() {
     }
   });
 
-  const closeMdl = () => overlay.remove();
+  const closeMdl = () => { overlay.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') closeMdl(); };
+  document.addEventListener('keydown', onKey);
   closeBtn.addEventListener('click', closeMdl);
-  overlay.addEventListener('click', (ev) => {
-    if (ev.target === overlay) closeMdl();
-  });
+  overlay.addEventListener('click', (ev) => { if (ev.target === overlay) closeMdl(); });
+  closeBtn.focus();
 }
 </script>
-
-</body>
-</html>

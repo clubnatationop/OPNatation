@@ -1,155 +1,145 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CA">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta property="og:image" content="https://natationop.com" />
-  <title>OPNatation — Accueil</title>
+  <title>Club de natation Opti-Plus | Sainte-Anne-des-Monts</title>
+  <meta name="description" content="Club de natation Opti-Plus de Sainte-Anne-des-Monts : inscriptions, calendrier des activités, temps de qualification et records du club.">
+  <meta property="og:title" content="Club de natation Opti-Plus | Sainte-Anne-des-Monts">
+  <meta property="og:description" content="Club de natation Opti-Plus de Sainte-Anne-des-Monts : inscriptions, calendrier des activités, temps de qualification et records du club.">
+  <meta property="og:image" content="https://natationop.com/static/Logo-Opti-Plus-1024x337.png">
   <link rel="icon" type="image/png" href="/static/petitlogo.png">
+  <link rel="stylesheet" href="/static/site.css">
   <style>
-    html, body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      margin: 0;
-      font-family: Arial, sans-serif;
-    }
+    .hero { position: relative; background: radial-gradient(ellipse at 80% 20%, #13396a 0, transparent 60%), var(--navy) var(--caustics); color: #fff; overflow: hidden; }
+    .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .75fr; gap: 2rem; align-items: center; padding-top: clamp(3rem, 8vw, 6rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
+    .hero .kicker { color: var(--aqua); }
+    .hero h1 { margin: 0 0 .35em; line-height: .88; }
+    .hero h1 .club { display: block; font-size: .45em; color: #9fb4cc; letter-spacing: .04em; margin-bottom: .1em; }
+    .hero h1 .name { color: var(--green); }
+    .hero .lead { color: #c3d2e2; max-width: 56ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
+    .hero-mark { position: relative; text-align: right; }
+    .hero-mark .year { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(6rem, 16vw, 12rem); line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(127,216,242,.22); user-select: none; }
+    .hero-mark img { position: relative; width: 100%; max-width: 22rem; margin-left: auto; filter: drop-shadow(0 18px 30px rgba(0,0,0,.4)); }
+    .hero-mark .since { position: relative; display: inline-block; margin-top: 1rem; font-family: var(--display); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--aqua); }
+    @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .hero-mark { order: -1; text-align: left; } .hero-mark img { max-width: 12rem; margin: 0; } .hero-mark .year { left: 0; right: auto; font-size: 6rem; } }
+    @media (prefers-reduced-motion: no-preference) { .hero-mark img { animation: glide 6s ease-in-out infinite; } }
+    @keyframes glide { 50% { transform: translateX(-8px); } }
 
-    main {
-      flex: 1;
-      padding: 60px 20px;
-      background-color: #f5f5f5;
-    }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .fact { padding: 1.25rem 1.25rem 1.1rem; border-top: 5px solid var(--green); }
+    .fact:nth-child(2) { border-top-color: var(--pool); } .fact:nth-child(3) { border-top-color: var(--navy); } .fact:nth-child(4) { border-top-color: var(--aqua); }
+    .fact .lane { font-family: var(--display); font-style: italic; font-weight: 800; color: var(--muted); letter-spacing: .1em; font-size: .9rem; text-transform: uppercase; }
+    .fact strong { display: block; font-family: var(--display); font-weight: 800; font-size: 1.55rem; line-height: 1.1; margin: .35rem 0 .3rem; }
+    .fact p { margin: 0; color: var(--muted); font-size: .95rem; }
+    @media (max-width: 960px) { .facts { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .facts { grid-template-columns: 1fr; } }
 
-    /* Standard wrapper for text and headers */
-    .wrapper {
-      max-width: 900px;
-      margin: 0 auto;
-    }
+    .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .link-card { position: relative; display: flex; flex-direction: column; padding: 1.75rem; min-height: 14rem; background: var(--navy); color: #fff; text-decoration: none; border-radius: var(--radius); overflow: hidden; transition: transform .2s; }
+    .link-card::after { content: ""; position: absolute; inset: auto 0 0 0; height: 8px; background: var(--rope) repeat-x center / 64px 8px; }
+    .link-card:nth-child(2) { background: var(--pool); }
+    .link-card:nth-child(3) { background: var(--green-dark); }
+    .link-card:hover { transform: translateY(-5px) rotate(-.5deg); }
+    .link-card .big-i { width: 2.6rem; height: 2.6rem; margin-bottom: auto; opacity: .9; }
+    .link-card h3 { font-style: italic; font-weight: 800; font-size: 2rem; text-transform: uppercase; margin: 1.5rem 0 .3rem; }
+    .link-card p { margin: 0 0 .5rem; color: rgba(255,255,255,.82); }
+    .link-card .go { position: absolute; top: 1.5rem; right: 1.5rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); transition: transform .2s; }
+    .link-card:hover .go { transform: translateX(4px); }
+    @media (max-width: 860px) { .links { grid-template-columns: 1fr; } .link-card { min-height: 0; } }
 
-    /* Dedicated wider container for the Outlook calendar */
-    .calendar-container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    h1 {
-      font-size: 2rem;
-      color: #1a1a2e;
-      text-align: center;
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #888;
-      font-size: 0.95rem;
-      margin-bottom: 3rem;
-    }
-
-    .section-label {
-      font-size: 0.8rem;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #888;
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* --- Welcome Text Card --- */
-    .welcome-card {
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 3rem;
-      color: #1a1a2e;
-      line-height: 1.7;
-      font-size: 1.05rem;
-    }
-
-    /* --- Calendar container --- */
-    .calendar-wrapper {
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      overflow-x: auto; /* Enables smooth horizontal swipe on smaller screens */
-      overflow-y: hidden;
-      position: relative;
-      height: 720px;
-      -webkit-overflow-scrolling: touch;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-    }
-
-    .calendar-wrapper iframe {
-      display: block;
-      width: 100%;
-      min-width: 950px; /* Guarantees Outlook's full desktop grid renders completely */
-      height: 720px;
-      border: none;
-    }
-
-    @media (max-width: 600px) {
-      h1 { font-size: 1.5rem; }
-      main { padding: 30px 15px; }
-      .welcome-card { margin-bottom: 2rem; }
-    }
+    .calendar-wrapper { overflow-x: auto; overflow-y: hidden; height: 720px; -webkit-overflow-scrolling: touch; }
+    .calendar-wrapper iframe { display: block; width: 100%; min-width: 950px; height: 720px; border: 0; }
+    .swipe-hint { display: none; font-size: .9rem; color: var(--muted); margin-top: .75rem; }
+    @media (max-width: 960px) { .swipe-hint { display: block; } }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <div id="header"></div>
-  <script>
-    fetch('/pages/header.html?v=' + Date.now())
-      .then(r => r.text())
-      .then(html => {
-        const headerEl = document.getElementById('header');
-        headerEl.innerHTML = html;
 
-        headerEl.querySelectorAll('script').forEach(oldScript => {
-          const newScript = document.createElement('script');
-          if (oldScript.src) {
-            newScript.src = oldScript.src;
-          } else {
-            newScript.textContent = oldScript.textContent;
-          }
-          document.body.appendChild(newScript);
-        });
-      });
-  </script>
-
-  <!-- Page content -->
   <main>
-    <div class="wrapper">
-      <h1>Club de natation Opti-Plus</h1>
-
-      <!-- Welcome section -->
-      <div class="welcome-card">
-        <p style="margin: 0;">Bienvenue sur le site du club de natation Opti-Plus. Depuis le 30 août 1989, le club de natation Opti-Plus est un organisme à but non lucratif voué à la promotion et au développement de la natation, et ce, en favorisant tant l’initiation au sport, la progression des membres athlètes que le développement de l’excellence.</p>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="kicker">Sainte-Anne-des-Monts · Haute-Gaspésie</p>
+          <h1><span class="club">Club de natation</span><span class="name">Opti-Plus</span></h1>
+          <p class="lead">Depuis le 30 août 1989, le club de natation Opti-Plus est un organisme à but non lucratif voué à la promotion et au développement de la natation, et ce, en favorisant tant l’initiation au sport, la progression des membres athlètes que le développement de l’excellence.</p>
+          <div class="hero-actions">
+            <button class="btn" onclick="OuvrirZeffy()">Inscriptions 2026-2027 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <a class="btn btn-ghost" href="#calendrier">Calendrier des activités</a>
+          </div>
+        </div>
+        <div class="hero-mark" aria-hidden="true">
+          <span class="year">1989</span>
+          <img src="/static/image-removebg-preview.png" alt="">
+          <span class="since">Depuis 1989</span>
+        </div>
       </div>
-    </div>
+    </section>
+    <div class="rope" aria-hidden="true"></div>
 
-    <!-- Activities Calendar Section (wider frame) -->
-    <div class="calendar-container">
-      <p class="section-label">Calendrier des Activités</p>
-      
-      <div class="calendar-wrapper">
-        <iframe src="https://outlook.office365.com/owa/calendar/6cb6bb75f8784d3c94747f17c7568164@natationop.com/ebec654c618348a2b16e3f66e47e583e14166982892575299366/calendar.html">
-        </iframe>
+    <section class="section section-tiles">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Saison 2026-2027</p>
+            <h2>À savoir avant de plonger</h2>
+          </div>
+        </div>
+        <div class="facts">
+          <div class="fact card reveal"><span class="lane">Couloir 1</span><strong>14 sept. → 11 juin</strong><p>La saison 2026-2027 se déroule du 14 septembre 2026 au 11 juin 2027.</p></div>
+          <div class="fact card reveal"><span class="lane">Couloir 2</span><strong>Récré’eau 5</strong><p>Le nageur doit avoir complété ce niveau pour s’inscrire au club.</p></div>
+          <div class="fact card reveal"><span class="lane">Couloir 3</span><strong>Audrey Anderson</strong><p>Entraîneure-chef pour la saison 2026-2027.</p></div>
+          <div class="fact card reveal"><span class="lane">Couloir 4</span><strong>Aide financière</strong><p>Le <a href="https://jumpstart.canadiantire.ca/fr/pages/individual-child-grants.html" target="_blank" rel="noopener">programme Bon Départ</a> soutient les familles.</p></div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="links">
+          <a class="link-card reveal" href="/pages/Temps.html"><svg class="i big-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Temps et records</h3><p>Standards de qualification et records du club par groupe d’âge.</p></a>
+          <a class="link-card reveal" href="/pages/Staff.html"><svg class="i big-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="5"/><path d="M12 11l9-4v4l-6 2"/><path d="M8 12v2"/></svg><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>L’équipe</h3><p>Nos entraîneurs et le conseil d’administration.</p></a>
+          <a class="link-card reveal" href="/pages/boutique.html"><svg class="i big-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15a9 9 0 0 1 18 0v1H3v-1Z"/><path d="M8 9.5c1-.9 2.4-1.5 4-1.5"/></svg><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Boutique</h3><p>Casque vert du club, lunettes et articles officiels.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calendrier" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Calendrier</p>
+            <h2>Activités et compétitions</h2>
+          </div>
+        </div>
+        <div class="card calendar-wrapper">
+          <iframe title="Calendrier des activités du club" src="https://outlook.office365.com/owa/calendar/6cb6bb75f8784d3c94747f17c7568164@natationop.com/ebec654c618348a2b16e3f66e47e583e14166982892575299366/calendar.html"></iframe>
+        </div>
+        <p class="swipe-hint">Glissez le calendrier vers la gauche pour voir toute la semaine.</p>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
   <div id="footer"></div>
+
   <script>
-    fetch('/pages/footer.html')
-      .then(r => r.text())
-      .then(html => document.getElementById('footer').innerHTML = html);
+    // Charge l'en-tête et le pied de page communs (pages/header.html et pages/footer.html)
+    function chargerComposante(id, url) {
+      return fetch(url).then((r) => r.text()).then((html) => {
+        const el = document.getElementById(id);
+        el.innerHTML = html;
+        el.querySelectorAll('script').forEach((old) => {
+          const s = document.createElement('script');
+          s.textContent = old.textContent;
+          document.body.appendChild(s);
+        });
+      });
+    }
+    chargerComposante('header', '/pages/header.html?v=' + Date.now());
+    chargerComposante('footer', '/pages/footer.html');
   </script>
 
 </body>

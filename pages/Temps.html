@@ -1,453 +1,139 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CA">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OPNatation — Temps de qualification</title>
+  <title>Temps et records | Club de natation Opti-Plus</title>
+  <meta name="description" content="Temps de qualification novice, standards régionaux et records du club de natation Opti-Plus.">
+  <meta property="og:title" content="Temps et records | Club de natation Opti-Plus">
+  <meta property="og:description" content="Temps de qualification novice, standards régionaux et records du club de natation Opti-Plus.">
+  <meta property="og:image" content="https://natationop.com/static/Logo-Opti-Plus-1024x337.png">
   <link rel="icon" type="image/png" href="/static/petitlogo.png">
+  <link rel="stylesheet" href="/static/site.css">
   <style>
-    html, body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      margin: 0;
-      font-family: Arial, sans-serif;
-    }
+    .novice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .novice-card { position: relative; padding: 1.5rem 1.75rem; background: var(--navy); color: #fff; border-radius: var(--radius); overflow: hidden; }
+    .novice-card::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 8px; background: var(--green); }
+    .novice-card .event { margin: 0 0 .25rem; color: #b8c9dc; font-weight: 600; }
+    .novice-card .time { margin: 0; font-family: var(--display); font-style: italic; font-weight: 800; font-size: clamp(2.8rem, 6vw, 4rem); line-height: 1; font-variant-numeric: tabular-nums; }
+    .strokes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+    .stroke-card { overflow: hidden; }
+    .stroke-header { padding: .8rem 1.1rem; background: var(--tile); border-bottom: 3px solid var(--pool); }
+    .stroke-card:nth-child(2n) .stroke-header { border-color: var(--green); }
+    .stroke-header h3 { margin: 0; font-style: italic; text-transform: uppercase; }
+    .stroke-body { padding: .4rem 1.1rem .6rem; }
+    .stroke-row { display: flex; justify-content: space-between; padding: .5rem 0; border-bottom: 1px dashed var(--line); }
+    .stroke-row:last-child { border: 0; }
+    .stroke-row .dist { color: var(--muted); font-weight: 600; }
+    .stroke-row .t { font-family: var(--display); font-weight: 800; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+    @media (max-width: 560px) { .novice-grid { grid-template-columns: 1fr; } }
 
-    main {
-      flex: 1;
-      padding: 60px 20px;
-      background-color: #f5f5f5;
-    }
-
-    .wrapper {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    h1 {
-      font-size: 2rem;
-      color: #1a1a2e;
-      text-align: center;
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #888;
-      font-size: 0.95rem;
-      margin-bottom: 3rem;
-    }
-
-    .section-label {
-      font-size: 0.8rem;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #888;
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .badge {
-      font-size: 0.75rem;
-      padding: 2px 10px;
-      border-radius: 99px;
-      background-color: #e8f0fe;
-      color: #1a56db;
-      font-weight: normal;
-      text-transform: none;
-      letter-spacing: 0;
-    }
-
-    /* --- Novice cards --- */
-    .novice-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-bottom: 3rem;
-    }
-
-    .novice-card {
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-    }
-
-    .novice-card .event {
-      font-size: 0.85rem;
-      color: #888;
-      margin-bottom: 8px;
-    }
-
-    .novice-card .time {
-      font-size: 2rem;
-      font-weight: bold;
-      color: #1a1a2e;
-    }
-
-    /* --- Stroke cards --- */
-.stroke-grid-top {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.stroke-grid-bottom {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  max-width: 66%;
-  margin: 0 auto;
-}
-
-    .stroke-card {
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .stroke-header {
-      padding: 12px 16px;
-      background-color: #1a1a2e;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .stroke-header h3 {
-      font-size: 0.95rem;
-      font-weight: bold;
-      color: white;
-      margin: 0;
-    }
-
-    .stroke-body {
-      padding: 8px 16px;
-    }
-
-    .stroke-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid #f3f4f6;
-    }
-
-    .stroke-row:last-child {
-      border-bottom: none;
-    }
-
-    .stroke-row .dist {
-      font-size: 0.85rem;
-      color: #888;
-    }
-
-    .stroke-row .t {
-      font-size: 0.95rem;
-      font-weight: bold;
-      color: #1a1a2e;
-    }
-
-    @media (max-width: 600px) {
-      h1 { font-size: 1.5rem; }
-      .novice-card .time { font-size: 1.5rem; }
-    }
-
-    /* --- Club records --- */
-.records-section {
-  margin-top: 4rem;
-}
-
-.record-group {
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  margin-bottom: 16px;
-  overflow: hidden;
-}
-
-.record-group summary {
-  cursor: pointer;
-  list-style: none;
-  padding: 16px 20px;
-  background: #1a1a2e;
-  color: white;
-  font-weight: bold;
-}
-
-.record-group summary::-webkit-details-marker {
-  display: none;
-}
-
-.record-group summary::after {
-  content: "+";
-  float: right;
-}
-
-.record-group[open] summary::after {
-  content: "−";
-}
-
-.record-table-wrapper {
-  overflow-x: auto;
-}
-
-.record-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.record-table th,
-.record-table td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #eee;
-}
-
-.record-table th {
-  background: #f8fafc;
-}
-
-.empty-record {
-  color: #aaa;
-}
-  
-/* --- Improved Records Layout --- */
-.record-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:14px;
-  padding:16px;
-}
-.record-card{
-  background:#fff;
-  border:1px solid #e5e7eb;
-  border-radius:10px;
-  padding:12px;
-}
-.record-discipline{
-  font-size:.85rem;
-  color:#666;
-  margin-bottom:6px;
-}
-.record-time{
-  font-size:1.35rem;
-  font-weight:bold;
-  color:#1a1a2e;
-  margin-bottom:8px;
-}
-.record-athlete{
-  font-size:.9rem;
-}
-.record-meta{
-  font-size:.8rem;
-  color:#888;
-  margin-top:4px;
-}
-
-</style>
+    .record-group { margin-bottom: .75rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .record-group summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.4rem; text-transform: uppercase; }
+    .record-group summary::-webkit-details-marker { display: none; }
+    .record-group summary::after { content: ""; width: .7rem; height: .7rem; border-right: 3px solid var(--pool); border-bottom: 3px solid var(--pool); transform: rotate(45deg); transition: transform .2s; margin-right: .3rem; }
+    .record-group[open] summary { background: var(--navy); color: #fff; }
+    .record-group[open] summary::after { transform: rotate(-135deg); border-color: var(--green); }
+    .record-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .75rem; padding: 1.25rem; background: var(--paper); }
+    .record-card { padding: 1rem 1.1rem; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 10px; }
+    .record-card.empty { border-left-color: var(--line); }
+    .record-discipline { font-weight: 700; color: var(--muted); font-size: .92rem; }
+    .record-time { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .record-card.empty .record-time { color: #b3c1cf; }
+    .record-athlete { font-weight: 700; margin-top: .2rem; }
+    .record-meta { font-size: .85rem; color: var(--muted); }
+  </style>
 </head>
 <body>
 
-  <!-- Header -->
-<div id="header"></div>
-<script>
-  fetch('/pages/header.html')
-    .then(r => r.text())
-    .then(html => {
-      const headerEl = document.getElementById('header');
-      headerEl.innerHTML = html;
-
-      // innerHTML doesn't run <script> tags automatically — re-create
-      // them so they actually execute.
-      headerEl.querySelectorAll('script').forEach(oldScript => {
-        const newScript = document.createElement('script');
-        if (oldScript.src) {
-          newScript.src = oldScript.src;
-        } else {
-          newScript.textContent = oldScript.textContent;
-        }
-        document.body.appendChild(newScript);
-      });
-    });
-</script>
+  <div id="header"></div>
 
   <main>
-    <div class="wrapper">
-      <h1>Temps de qualification et standards</h1>
-
-      <!-- Novice section -->
-      <p class="section-label">
-        Qualification novice
-        <span class="badge">les deux sont requis</span>
-      </p>
-      <div class="novice-grid">
-        <div class="novice-card">
-          <p class="event">100m quatre nages individuelles (QNI)</p>
-          <p class="time">2:45.00</p>
-        </div>
-        <div class="novice-card">
-          <p class="event">200m libre (crawl)</p>
-          <p class="time">5:00.00</p>
-        </div>
+    <section class="page-head">
+      <div class="wrap">
+        <p class="kicker">Compétitions</p>
+        <h1>Temps et records</h1>
+        <p>Temps de qualification, standards régionaux et records du club.</p>
       </div>
+    </section>
+    <div class="rope" aria-hidden="true"></div>
+    <section class="section">
+      <div class="wrap">
+        <p class="label">Qualification novice <span class="badge">les deux sont requis</span></p>
+        <div class="novice-grid">
+          <div class="novice-card reveal"><p class="event">100m quatre nages individuelles (QNI)</p><p class="time">2:45.00</p></div>
+          <div class="novice-card reveal"><p class="event">200m libre (crawl)</p><p class="time">5:00.00</p></div>
+        </div>
 
-      <!-- Regional standards section -->
-      <p class="section-label">
-        Standards régionaux
-        <span class="badge">3 standards · 2 nages différentes</span>
-      </p>
-     <div class="stroke-grid-top">
-  <div class="stroke-card">
-    <div class="stroke-header"><h3>Libre (crawl)</h3></div>
-    <div class="stroke-body">
-      <div class="stroke-row"><span class="dist">50m</span><span class="t">40.00</span></div>
-      <div class="stroke-row"><span class="dist">100m</span><span class="t">1:25.00</span></div>
-      <div class="stroke-row"><span class="dist">200m</span><span class="t">3:15.00</span></div>
-      <div class="stroke-row"><span class="dist">400m</span><span class="t">6:45.00</span></div>
-    </div>
-  </div>
-  <div class="stroke-card">
-    <div class="stroke-header"><h3>Brasse</h3></div>
-    <div class="stroke-body">
-      <div class="stroke-row"><span class="dist">50m</span><span class="t">50.00</span></div>
-      <div class="stroke-row"><span class="dist">100m</span><span class="t">1:50.00</span></div>
-      <div class="stroke-row"><span class="dist">200m</span><span class="t">4:00.00</span></div>
-    </div>
-  </div>
-  <div class="stroke-card">
-    <div class="stroke-header"><h3>Dos</h3></div>
-    <div class="stroke-body">
-      <div class="stroke-row"><span class="dist">50m</span><span class="t">45.00</span></div>
-      <div class="stroke-row"><span class="dist">100m</span><span class="t">1:40.00</span></div>
-      <div class="stroke-row"><span class="dist">200m</span><span class="t">3:40.00</span></div>
-    </div>
-  </div>
-</div>
+        <p class="label">Standards régionaux <span class="badge">3 standards · 2 nages différentes</span></p>
+        <div class="strokes">
+          <div class="stroke-card card reveal"><div class="stroke-header"><h3>Libre (crawl)</h3></div><div class="stroke-body"><div class="stroke-row"><span class="dist">50m</span><span class="t">40.00</span></div><div class="stroke-row"><span class="dist">100m</span><span class="t">1:25.00</span></div><div class="stroke-row"><span class="dist">200m</span><span class="t">3:15.00</span></div><div class="stroke-row"><span class="dist">400m</span><span class="t">6:45.00</span></div></div></div>
+          <div class="stroke-card card reveal"><div class="stroke-header"><h3>Brasse</h3></div><div class="stroke-body"><div class="stroke-row"><span class="dist">50m</span><span class="t">50.00</span></div><div class="stroke-row"><span class="dist">100m</span><span class="t">1:50.00</span></div><div class="stroke-row"><span class="dist">200m</span><span class="t">4:00.00</span></div></div></div>
+          <div class="stroke-card card reveal"><div class="stroke-header"><h3>Dos</h3></div><div class="stroke-body"><div class="stroke-row"><span class="dist">50m</span><span class="t">45.00</span></div><div class="stroke-row"><span class="dist">100m</span><span class="t">1:40.00</span></div><div class="stroke-row"><span class="dist">200m</span><span class="t">3:40.00</span></div></div></div>
+          <div class="stroke-card card reveal"><div class="stroke-header"><h3>Papillon</h3></div><div class="stroke-body"><div class="stroke-row"><span class="dist">50m</span><span class="t">45.00</span></div><div class="stroke-row"><span class="dist">100m</span><span class="t">1:40.00</span></div><div class="stroke-row"><span class="dist">200m</span><span class="t">3:40.00</span></div></div></div>
+          <div class="stroke-card card reveal"><div class="stroke-header"><h3>QNI</h3></div><div class="stroke-body"><div class="stroke-row"><span class="dist">100m</span><span class="t">1:40.00</span></div><div class="stroke-row"><span class="dist">200m</span><span class="t">3:25.00</span></div><div class="stroke-row"><span class="dist">400m</span><span class="t">7:30.00</span></div></div></div>
+        </div>
 
-<div class="stroke-grid-bottom">
-  <div class="stroke-card">
-    <div class="stroke-header"><h3>Papillon</h3></div>
-    <div class="stroke-body">
-      <div class="stroke-row"><span class="dist">50m</span><span class="t">45.00</span></div>
-      <div class="stroke-row"><span class="dist">100m</span><span class="t">1:40.00</span></div>
-      <div class="stroke-row"><span class="dist">200m</span><span class="t">3:40.00</span></div>
-    </div>
-  </div>
-  <div class="stroke-card">
-    <div class="stroke-header"><h3>QNI</h3></div>
-    <div class="stroke-body">
-      <div class="stroke-row"><span class="dist">100m</span><span class="t">1:40.00</span></div>
-      <div class="stroke-row"><span class="dist">200m</span><span class="t">3:25.00</span></div>
-      <div class="stroke-row"><span class="dist">400m</span><span class="t">7:30.00</span></div>
-    </div>
-  </div>
-</div>
-
-<div class="records-section">
-  <p class="section-label">
-    Records du club
-    <span class="badge">par groupe d'âge</span>
-  </p>
-
-  <div id="records-container"></div>
-</div>
+        <p class="label">Records du club <span class="badge">par groupe d'âge</span></p>
+        <div id="records-container"></div>
       </div>
-    </div>
+    </section>
   </main>
 
-  <!-- Footer -->
   <div id="footer"></div>
+
   <script>
-    fetch('/pages/footer.html')
-      .then(r => r.text())
-      .then(html => document.getElementById('footer').innerHTML = html);
-  </script>
-
-
-<script>
-fetch('/records.json')
-.then(r => r.json())
-.then(records => {
-  const container = document.getElementById('records-container');
-
-  // Helper function to format dates nicely in French
-  const formatDate = (dateStr) => {
-    if (!dateStr) return null;
-    
-    // Check if it's already in a words format (e.g., contains text like "octobre" or "mai")
-    // If it has letters, we keep it as it is.
-    if (/[a-zA-ZÀ-ÿ]/.test(dateStr)) {
-      return dateStr;
-    }
-    
-    // Otherwise, parse the ISO date structure (YYYY-MM-DD...)
-    const parsedDate = new Date(dateStr);
-    if (!isNaN(parsedDate)) {
-      return parsedDate.toLocaleDateString('fr-FR', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
+    // Charge l'en-tête et le pied de page communs (pages/header.html et pages/footer.html)
+    function chargerComposante(id, url) {
+      return fetch(url).then((r) => r.text()).then((html) => {
+        const el = document.getElementById(id);
+        el.innerHTML = html;
+        el.querySelectorAll('script').forEach((old) => {
+          const s = document.createElement('script');
+          s.textContent = old.textContent;
+          document.body.appendChild(s);
+        });
       });
     }
-    
-    return dateStr; // Fallback if parsing fails
-  };
-
-  Object.entries(records).forEach(([group, entries], index) => {
-
-    const details = document.createElement('details');
-    details.className = 'record-group';
-
-    if(index === 0) details.open = true;
-
-    details.innerHTML = `
-      <summary>${group}</summary>
-      <div class="record-grid">
-        ${entries.map(record => {
-          // Format the age dynamically if it exists
-          const formattedAge = record.age ? `${record.age} ans` : null;
-          
-          // Format the date dynamically
-          const formattedDate = formatDate(record.date);
-
-          return `
-          <div class="record-card">
-            <div class="record-discipline">${record.discipline || '—'}</div>
-
-            <div class="record-time">
-              ${record.temps || '—'}
-            </div>
-
-            ${
-              record.athlete
-              ? `
-                <div class="record-athlete">${record.athlete}</div>
-                <div class="record-meta">
-                  ${[formattedAge, record.lieu, formattedDate]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </div>
-              `
-              : `
-                <div class="record-meta">
-                  Aucun record enregistré
-                </div>
-              `
-            }
-          </div>
-        `}).join('')}
-      </div>
-    `;
-
-    container.appendChild(details);
-  });
-})
-.catch(err => console.error(err));
-</script>
+    chargerComposante('header', '/pages/header.html?v=' + Date.now());
+    chargerComposante('footer', '/pages/footer.html');
+  </script>
+  <script>
+    // Records du club : chargés depuis /records.json
+    fetch('/records.json')
+      .then((r) => r.json())
+      .then((records) => {
+        const container = document.getElementById('records-container');
+        const formatDate = (dateStr) => {
+          if (!dateStr) return null;
+          if (/[a-zA-ZÀ-ÿ]/.test(dateStr)) return dateStr;
+          const d = new Date(dateStr.replace(' ', 'T'));
+          return isNaN(d) ? dateStr : d.toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' });
+        };
+        Object.entries(records).forEach(([group, entries], index) => {
+          const details = document.createElement('details');
+          details.className = 'record-group';
+          if (index === 0) details.open = true;
+          details.innerHTML = `
+            <summary>${group}</summary>
+            <div class="record-grid">
+              ${entries.map((record) => {
+                const age = record.age ? `${record.age} ans` : null;
+                return `
+                <div class="record-card${record.athlete ? '' : ' empty'}">
+                  <div class="record-discipline">${record.discipline || '—'}</div>
+                  <div class="record-time">${record.temps || '—'}</div>
+                  ${record.athlete
+                    ? `<div class="record-athlete">${record.athlete}</div>
+                       <div class="record-meta">${[age, record.lieu, formatDate(record.date)].filter(Boolean).join(' · ')}</div>`
+                    : `<div class="record-meta">Aucun record enregistré</div>`}
+                </div>`;
+              }).join('')}
+            </div>`;
+          container.appendChild(details);
+        });
+      })
+      .catch((err) => console.error(err));
+  </script>
 </body>
 </html>

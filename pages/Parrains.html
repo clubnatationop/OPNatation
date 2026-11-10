@@ -1,166 +1,62 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CA">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAAXNSR0IB2cksfwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAcVQTFRFAAAAtq6uzMjI5OTj6ejn7erp7evr7+3t7uzt7uzs6+np5+blwLu5komHycbG5uTk9PLy+/v6/f39/v7+/v39/v39+/v77evr1NDO7uvs9PLz9vT09PPz8u/w7OrpwLu5saus7evr8vDw8/Ly8vHx8vHw8/Ly7evr3NnYy8XF7Orq9vX1/Pz8/////f399fPz9/b2/fz8//7+/f389vX0vLe06ubm+/v7/f39/v39/v39/f399vX1wLy47+3t+fn59/f28/Hy/v7+/fz85+Pi9vT0/f39/v7++vn53tzc+/v75+bk+vn5/f387+zs4t/g/Pz8/f396ujm+vn5+vn4ysLD19PR/Pv7+vn51tTT7+3s+Pb2+vr5+/r62tXV/Pz8/////f399fPz9/b2/fz8//7+/f389vX0vLe06ubm+/v7/f39/v39/v39/f399vX1wLy47+3t+fn59/f28/Hy/v7+/fz85+Pi9vT0/f39/v7++vn53tzc+/v75+bk+vn5/f387+zs4t/g/Pz8/f396ujm+vn5+vn4ysLD19PR/Pv7+vn51tTT7+3s+Pb2+vr5+/r62tXV/Pz89vX0ta6s7uvq/f38+Pf3ioSD9vX1/v7+8vDv6OXl/fz89fX07uvr/v7+/Pz8+/v7/Pz87+3s9/b2///++fj39PPy+vj4/f396Obl9/b1/v7++/r6+/v6+vn58e/vsKmp8/Ly9vX11dDP+/r64uDh8vDx9/b3/Pv7/Pz8/Pz8+/v79/X28vHx4t/g4d3d9vX29vT17uztu7W3xcDBy8bIz8nLx8LE8NCLLgAAAJd0Uk5TAAASFhUUFBQUFBQVEQIYRpni7+7u79pXJj1bZmFFGQABHiIiIiIhFgIBHHjk/+w/fOn+8HkAJ+v8+/zxigAryJJX/OcOZf//1hPnQszgTDXj8BWmtgwX281tS2XC3A/iZAEk7ZIIe/4qD/OdOv36+Ocwif9vNZX2Mo/3zc2zQABclATTBVrB3eHg16ZKBg+hoU4ABAYFAlgR2IUAAADcSURBVHicY2QgABhHFVBLAQz8ZwKRn7Eo4IUoQChlZHyoABe5AbJCE6HgN5DLBlX2j4GRifEIxA22jIzvhBkZX0NMFWNkfPubQZLxGQOD9A6YIz1BJjOAjL7LoMLIeItBHci8xqC9Au6LSMa3zxj0ljLEXGQwYGQ8x2AMVHCKwXwOXEEq43EGK8YZmYyHGewYGQ8wODKe/MrgzNiPCIei3QxuQF3bGbwYGbcw+AI9zgD0eSNCQcPbA2Ba1J6RcRVDQDNGSLYgwqGpnpExH0tQTwJJZEcF6MKiFMAAOcqLCG9YASGAAAAAElFTkSuQmCC">
-  <title>OPNatation — Parrains</title>
+  <title>Parrains | Club de natation Opti-Plus</title>
+  <meta name="description" content="Le programme de parrainage du club de natation Opti-Plus.">
+  <meta property="og:title" content="Parrains | Club de natation Opti-Plus">
+  <meta property="og:description" content="Le programme de parrainage du club de natation Opti-Plus.">
+  <meta property="og:image" content="https://natationop.com/static/Logo-Opti-Plus-1024x337.png">
   <link rel="icon" type="image/png" href="/static/petitlogo.png">
+  <link rel="stylesheet" href="/static/site.css">
   <style>
-    html, body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      margin: 0;
-      font-family: Arial, sans-serif; /* Matched from Temps.html */
-    }
-
-    main {
-      flex: 1;
-      padding: 60px 20px;
-      background-color: #f5f5f5; /* Matched from Temps.html */
-    }
-
-    .wrapper {
-      max-width: 1200px; /* Matched from Commanditaires.html to give the photos room */
-      margin: 0 auto;
-    }
-
-    h1 {
-      font-size: 2rem;
-      color: #1a1a2e;
-      text-align: center;
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #888;
-      font-size: 0.95rem;
-      margin-bottom: 3rem;
-    }
-
-    .section-label {
-      font-size: 0.8rem;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #888;
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* --- Parrain cards --- */
-    .parrain-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 3rem;
-    }
-
-    .parrain-card {
-      background: white;
-      border: 1px solid #e5e7eb; /* Matched card border from Temps.html */
-      border-radius: 12px; /* Matched card radius from Temps.html */
-      overflow: hidden; /* Lets the photo's top corners follow the card's radius */
-      text-align: center;
-    }
-
-    .parrain-photo {
-      width: 100%;
-      aspect-ratio: 1 / 1; /* Square photo filling the full card width */
-    }
-
-    .parrain-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Placeholder photo — remove this and use a real <img> once photos are available */
-    .photo-placeholder {
-      width: 100%;
-      height: 100%;
-      border: 1px dashed #cbd5e1;
-      background: #f8fafc; /* Matched table header bg from Temps.html */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #94a3b8;
-      font-size: 0.8rem;
-      text-align: center;
-      padding: 8px;
-      box-sizing: border-box;
-    }
-
-    .parrain-info {
-      padding: 0.75rem;
-    }
-
-    .parrain-info h3 {
-      font-size: 0.9rem;
-      color: #1a1a2e;
-      margin: 0 0 0.4rem 0;
-    }
-
-    .parrain-swimmer {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: normal;
-      color: #1a56db;
-      background-color: #e8f0fe; /* Matched .badge style from Temps.html */
-      padding: 3px 10px;
-      border-radius: 99px;
-    }
-
-    @media (max-width: 700px) {
-      .parrain-list {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .parrain-list {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      h1 { font-size: 1.5rem; } /* Matched from Temps.html */
-    }
+    .parrain-how { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: clamp(1.5rem, 4vw, 2.5rem); align-items: center; }
+    .parrain-how p { color: var(--muted); }
+    .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 1rem; }
+    .steps li { counter-increment: s; position: relative; padding-left: 3.5rem; color: var(--muted); }
+    .steps li strong { display: block; color: var(--navy); font-size: 1.05rem; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 1.4rem; background: var(--green); color: var(--navy); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+    @media (max-width: 760px) { .parrain-how { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <div id="header"></div>
-  <script>
-    fetch('/pages/header.html')
-      .then(r => r.text())
-      .then(html => {
-        const headerEl = document.getElementById('header');
-        headerEl.innerHTML = html;
-
-        // innerHTML doesn't run <script> tags automatically — re-create
-        // them so they actually execute.
-        headerEl.querySelectorAll('script').forEach(oldScript => {
-          const newScript = document.createElement('script');
-          if (oldScript.src) {
-            newScript.src = oldScript.src;
-          } else {
-            newScript.textContent = oldScript.textContent;
-          }
-          document.body.appendChild(newScript);
-        });
-      });
-  </script>
 
   <main>
-
-    <h1>En construction</h1>
+    <section class="page-head">
+      <div class="wrap">
+        <p class="kicker">Financement</p>
+        <h1>Parrains</h1>
+        <p>Merci à ceux qui contribuent aux frais d’inscription de nos jeunes nageurs.</p>
+      </div>
+    </section>
+    <div class="rope" aria-hidden="true"></div>
+    <section class="section">
+      <div class="wrap">
+        <div class="parrain-how card reveal">
+          <div>
+            <p class="kicker">Programme de parrainage</p>
+            <h2>Comment ça fonctionne</h2>
+            <p>Si vous désirez récupérer une partie du montant de votre inscription, vous pouvez trouver un particulier ou une entreprise qui accepte de parrainer votre nageur.</p>
+          </div>
+          <ol class="steps">
+            <li><strong>Trouvez un parrain</strong>Un particulier ou une entreprise accepte d’appuyer votre nageur.</li>
+            <li><strong>Contribution de 200 $</strong>Le parrain paie sa contribution avant le congé des Fêtes.</li>
+            <li><strong>Remboursement</strong>Ce montant vous est ensuite remboursé.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap soon reveal">
+        <div class="soon-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10Z"/></svg></div>
+        <h2>Liste des parrains en construction</h2>
+        <p>Les parrains de la saison seront bientôt présentés ici. Merci de votre générosité!</p>
+        
+      </div>
+    </section>
 
     <!--
     <div class="wrapper">
@@ -229,12 +125,23 @@
   -->
   </main>
 
-  <!-- Footer -->
   <div id="footer"></div>
+
   <script>
-    fetch('/pages/footer.html')
-      .then(r => r.text())
-      .then(html => document.getElementById('footer').innerHTML = html);
+    // Charge l'en-tête et le pied de page communs (pages/header.html et pages/footer.html)
+    function chargerComposante(id, url) {
+      return fetch(url).then((r) => r.text()).then((html) => {
+        const el = document.getElementById(id);
+        el.innerHTML = html;
+        el.querySelectorAll('script').forEach((old) => {
+          const s = document.createElement('script');
+          s.textContent = old.textContent;
+          document.body.appendChild(s);
+        });
+      });
+    }
+    chargerComposante('header', '/pages/header.html?v=' + Date.now());
+    chargerComposante('footer', '/pages/footer.html');
   </script>
 
 </body>

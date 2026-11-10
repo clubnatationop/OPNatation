@@ -1,119 +1,68 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CA">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OPNatation — Boutique du Club</title>
+  <title>Boutique | Club de natation Opti-Plus</title>
+  <meta name="description" content="Boutique en ligne du club de natation Opti-Plus : casque du club, lunettes et articles officiels.">
+  <meta property="og:title" content="Boutique | Club de natation Opti-Plus">
+  <meta property="og:description" content="Boutique en ligne du club de natation Opti-Plus : casque du club, lunettes et articles officiels.">
+  <meta property="og:image" content="https://natationop.com/static/Logo-Opti-Plus-1024x337.png">
   <link rel="icon" type="image/png" href="/static/petitlogo.png">
+  <link rel="stylesheet" href="/static/site.css">
   <style>
-    html, body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      margin: 0;
-      font-family: Arial, sans-serif; /* Matched from layout standards */
-    }
-
-    main {
-      flex: 1;
-      padding: 60px 20px;
-      background-color: #f5f5f5; /* Matched light grey page background */
-    }
-
-    .wrapper {
-      max-width: 1200px; /* Made 50% larger (from 800px) to give the store breathing room */
-      margin: 0 auto;
-    }
-
-    h1 {
-      font-size: 2rem;
-      color: #1a1a2e; /* Brand Navy */
-      text-align: center;
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #888;
-      font-size: 0.95rem;
-      margin-bottom: 3rem;
-    }
-
-    /* --- Expanded Form Container Box --- */
-    .shop-container {
-      background: white;
-      border: 1px solid #e5e7eb; /* Matches the subtle gray layout borders */
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-      position: relative;
-      height: 900px; /* Tall enough to cleanly hold products and checkout actions */
-    }
-
-    .shop-container iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    @media (max-width: 600px) {
-      h1 { font-size: 1.5rem; }
-      main { padding: 40px 15px; }
-    }
+    .shop-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+    .shop-note { display: flex; gap: .9rem; align-items: center; padding: 1rem 1.25rem; color: var(--muted); }
+    .shop-note .i { width: 2.4rem; height: 2.4rem; padding: .5rem; border-radius: 50%; background: var(--tile); color: var(--green-dark); }
+    .shop-note strong { display: block; color: var(--navy); }
+    .shop-container { overflow: hidden; }
+    .shop-container iframe { display: block; width: 100%; height: 1400px; border: 0; }
+    @media (max-width: 640px) { .shop-notes { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
-<div id="header"></div>
-<script>
-  fetch('/pages/header.html')
-    .then(r => r.text())
-    .then(html => {
-      const headerEl = document.getElementById('header');
-      headerEl.innerHTML = html;
+  <div id="header"></div>
 
-      // innerHTML doesn't run <script> tags automatically — re-create
-      // them so they actually execute.
-      headerEl.querySelectorAll('script').forEach(oldScript => {
-        const newScript = document.createElement('script');
-        if (oldScript.src) {
-          newScript.src = oldScript.src;
-        } else {
-          newScript.textContent = oldScript.textContent;
-        }
-        document.body.appendChild(newScript);
-      });
-    });
-</script>
-
-  <!-- Main Content -->
   <main>
-    <div class="wrapper">
-      
-      <h1>Boutique du Club</h1>
-      <p class="subtitle">Commandez vos articles officiels directement en ligne</p>
-      
-      <!-- The expanded storefront container -->
-      <div class="shop-container">
-        <iframe 
-          title='Formulaire d’achat sécurisé propulsé par Zeffy' 
-          src='https://www.zeffy.com/embed/ticketing/b2788b3b-7978-4109-8f7c-4103e3ef6c0c' 
-          allowpaymentrequest 
-          allowTransparency="true">
-        </iframe>
+    <section class="page-head">
+      <div class="wrap">
+        <p class="kicker">Boutique</p>
+        <h1>Boutique du club</h1>
+        <p>Commandez vos articles officiels directement en ligne.</p>
       </div>
-
-    </div>
+    </section>
+    <div class="rope" aria-hidden="true"></div>
+    <section class="section">
+      <div class="wrap">
+        <div class="shop-notes">
+          <div class="shop-note card reveal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15a9 9 0 0 1 18 0v1H3v-1Z"/><path d="M8 9.5c1-.9 2.4-1.5 4-1.5"/></svg><div><strong>Casque du club (vert)</strong>Obligatoire pour les compétitions.</div></div>
+          <div class="shop-note card reveal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Paiement sécurisé</strong>Le paiement est traité par Zeffy.</div></div>
+        </div>
+        <div class="shop-container card">
+          <iframe title="Formulaire d’achat sécurisé propulsé par Zeffy" src="https://www.zeffy.com/embed/ticketing/b2788b3b-7978-4109-8f7c-4103e3ef6c0c" allowpaymentrequest allowTransparency="true"></iframe>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
   <div id="footer"></div>
+
   <script>
-    fetch('/pages/footer.html')
-      .then(r => r.text())
-      .then(html => document.getElementById('footer').innerHTML = html);
+    // Charge l'en-tête et le pied de page communs (pages/header.html et pages/footer.html)
+    function chargerComposante(id, url) {
+      return fetch(url).then((r) => r.text()).then((html) => {
+        const el = document.getElementById(id);
+        el.innerHTML = html;
+        el.querySelectorAll('script').forEach((old) => {
+          const s = document.createElement('script');
+          s.textContent = old.textContent;
+          document.body.appendChild(s);
+        });
+      });
+    }
+    chargerComposante('header', '/pages/header.html?v=' + Date.now());
+    chargerComposante('footer', '/pages/footer.html');
   </script>
 
 </body>
