@@ -50,6 +50,7 @@ Suivez **`GUIDE-SUPABASE.md`** (pas à pas, avec dépannage).
 | `membres.css` | Le style (s'appuie sur `../static/site.css`) |
 | `config.js` | Les clés Supabase (vide = démo) |
 | `donnees-demo.js` | Les données fictives de la démo |
-| `supabase/schema.sql` | La base de données et ses règles de sécurité |
+| `supabase/schema.sql` | La base de données et ses règles de sécurité (installation neuve) |
+| `supabase/migration-2-dossiers.sql` | Mise à jour : explorateur de fichiers avec dossiers |
 | `GUIDE-SUPABASE.md` | Le guide de branchement à Supabase |
 | `../.github/workflows/garder-supabase-eveille.yml` | Garde le projet gratuit éveillé |

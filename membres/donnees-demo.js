@@ -32,6 +32,26 @@ window.DEMO_SEED = {
       texte: "Pour les familles qui paient en deux versements, le deuxième versement doit être fait en date du 11 janvier. Merci!" },
   ],
 
+  // Explorateur de fichiers : dossiers (parent: null = racine du canal) et fichiers.
+  dossiers: [
+    { id: "d1", canal: "ca", parent: null, nom: "Procès-verbaux", auteur: "u1", jours: -60 },
+    { id: "d2", canal: "ca", parent: "d1", nom: "2026", auteur: "u1", jours: -60 },
+    { id: "d3", canal: "ca", parent: null, nom: "Finances", auteur: "u2", jours: -45 },
+    { id: "d4", canal: "ca", parent: null, nom: "Règlements et politiques", auteur: "u1", jours: -90 },
+    { id: "d5", canal: "general", parent: null, nom: "Horaires des compétitions", auteur: "u1", jours: -30 },
+    { id: "d6", canal: "general", parent: null, nom: "Formulaires", auteur: "u1", jours: -30 },
+  ],
+  fichiers: [
+    { id: "f1", canal: "ca", dossier: "d2", nom: "PV-reunion-octobre.pdf", taille: 398000, auteur: "u1", jours: -40 },
+    { id: "f2", canal: "ca", dossier: "d2", nom: "PV-reunion-septembre.pdf", taille: 377000, auteur: "u1", jours: -70 },
+    { id: "f3", canal: "ca", dossier: "d3", nom: "Budget-2026-2027.xlsx", taille: 52000, auteur: "u2", jours: -44 },
+    { id: "f4", canal: "ca", dossier: "d3", nom: "Etats-financiers-2025-2026.pdf", taille: 610000, auteur: "u2", jours: -80 },
+    { id: "f5", canal: "ca", dossier: "d4", nom: "Reglements-generaux.pdf", taille: 230000, auteur: "u1", jours: -120 },
+    { id: "f6", canal: "ca", dossier: null, nom: "Liste-des-benevoles.xlsx", taille: 31000, auteur: "u1", jours: -12 },
+    { id: "f7", canal: "general", dossier: "d5", nom: "Calendrier-competitions-2026-2027.pdf", taille: 145000, auteur: "u1", jours: -28 },
+    { id: "f8", canal: "general", dossier: "d6", nom: "Formulaire-autorisation-photo.pdf", taille: 88000, auteur: "u1", jours: -25 },
+  ],
+
   messages: [
     { id: "m1", canal: "general", jours: -9, minutes: 30, auteur: "u4", texte: "Bonjour! Est-ce que quelqu'un aurait de la place pour une nageuse de plus pour Matane? On partirait le vendredi soir." },
     { id: "m2", canal: "general", jours: -9, minutes: 95, auteur: "u7", texte: "Oui, j'ai deux places dans mon auto. Départ vers 17 h du bloc sportif." },

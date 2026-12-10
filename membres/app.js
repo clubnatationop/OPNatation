@@ -48,6 +48,14 @@
     back: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
     star: '<path d="m12 2 3 7 7 .6-5.3 4.6 1.6 7.1L12 17.5 5.7 21.3l1.6-7.1L2 9.6 9 9Z"/>',
     check: '<path d="M20 6 9 17l-5-5"/>',
+    folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+    folderplus: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 10v6M9 13h6"/>',
+    pencil: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
+    move: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 13h6M13 10.5l2.5 2.5-2.5 2.5"/>',
+    download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+    upload: '<path d="M12 15V3M7 8l5-5 5 5M4 21h16"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+    sheet: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M12 11v8"/>',
   };
   const ic = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
@@ -66,7 +74,7 @@
   /* ================================================================ Moteur DÉMO */
 
   function DemoApi() {
-    const KEY = "op-membres-demo-v1";
+    const KEY = "op-membres-demo-v2";
     let mem = null;
     const now = Date.now();
     const iso = (jours, minutes = 0) => new Date(now + jours * 864e5 + minutes * 6e4 - 3 * 36e5).toISOString();
@@ -75,6 +83,8 @@
       const s = JSON.parse(JSON.stringify(window.DEMO_SEED));
       s.announcements.forEach((a) => { a.date = iso(a.jours); delete a.jours; });
       s.messages.forEach((m) => { m.date = iso(m.jours, m.minutes); delete m.jours; delete m.minutes; });
+      (s.dossiers ||= []).forEach((d) => { d.date = iso(d.jours); delete d.jours; });
+      (s.fichiers ||= []).forEach((f) => { f.date = iso(f.jours); delete f.jours; });
       s.reads = {}; s.invitations = []; s.current = null;
       return s;
     }
@@ -138,7 +148,34 @@
         let id = slug(nom); while (db.channels.some((c) => c.id === id)) id += "-2";
         db.channels.push({ id, nom, description, tous, membres: tous ? [] : [db.current] }); save(); return id;
       },
-      async deleteChannel(id) { db.channels = db.channels.filter((c) => c.id !== id); db.messages = db.messages.filter((m) => m.canal !== id); save(); },
+      async deleteChannel(id) {
+        db.channels = db.channels.filter((c) => c.id !== id); db.messages = db.messages.filter((m) => m.canal !== id);
+        db.dossiers = db.dossiers.filter((d) => d.canal !== id); db.fichiers = db.fichiers.filter((f) => f.canal !== id); save();
+      },
+
+      // ----- Explorateur de fichiers
+      async listFolders(cid) { return db.dossiers.filter((d) => d.canal === cid).map((d) => ({ ...d })); },
+      async listFiles(cid) { return db.fichiers.filter((f) => f.canal === cid).map((f) => ({ ...f })); },
+      async createFolder(cid, parent, nom) {
+        db.dossiers.push({ id: "d" + uid(), canal: cid, parent, nom, auteur: db.current, date: new Date().toISOString() }); save(); emit();
+      },
+      async renameFolder(id, nom) { const d = db.dossiers.find((x) => x.id === id); if (d) d.nom = nom; save(); emit(); },
+      async moveFolder(id, parent) {
+        let p = parent;
+        while (p) { if (p === id) throw new Error("Un dossier ne peut pas être placé dans lui-même."); p = (db.dossiers.find((x) => x.id === p) || {}).parent; }
+        const d = db.dossiers.find((x) => x.id === id); if (d) d.parent = parent; save(); emit();
+      },
+      async deleteFolder(id) {
+        if (db.dossiers.some((d) => d.parent === id) || db.fichiers.some((f) => f.dossier === id)) throw new Error("Le dossier doit être vide pour être supprimé.");
+        db.dossiers = db.dossiers.filter((d) => d.id !== id); save(); emit();
+      },
+      async uploadFile(cid, dossier, file) {
+        const f = await this._fichier(file);
+        db.fichiers.push({ id: "f" + uid(), canal: cid, dossier, auteur: db.current, date: new Date().toISOString(), ...f }); save(); emit();
+      },
+      async renameFile(id, nom) { const f = db.fichiers.find((x) => x.id === id); if (f) f.nom = nom; save(); emit(); },
+      async moveFile(id, dossier) { const f = db.fichiers.find((x) => x.id === id); if (f) f.dossier = dossier; save(); emit(); },
+      async deleteFile(id) { db.fichiers = db.fichiers.filter((f) => f.id !== id); save(); emit(); },
       async setMembership(cid, userId, on) {
         const c = db.channels.find((x) => x.id === cid); if (!c) return;
         c.membres = c.membres.filter((m) => m !== userId); if (on) c.membres.push(userId); save();
@@ -263,6 +300,41 @@
         return id;
       },
       async deleteChannel(id) { ok(await sb.from("channels").delete().eq("id", id)); },
+
+      // ----- Explorateur de fichiers
+      async listFolders(cid) {
+        return ok(await sb.from("dossiers").select("*").eq("channel_id", cid))
+          .map((d) => ({ id: d.id, parent: d.parent_id, nom: d.nom, auteur: d.created_by, date: d.created_at }));
+      },
+      async listFiles(cid) {
+        return ok(await sb.from("fichiers").select("*").eq("channel_id", cid))
+          .map((f) => ({ id: f.id, dossier: f.dossier_id, nom: f.nom, taille: f.taille, path: f.path, auteur: f.auteur, date: f.created_at }));
+      },
+      async createFolder(cid, parent, nom) { ok(await sb.from("dossiers").insert({ channel_id: cid, parent_id: parent, nom, created_by: profil.id })); },
+      async renameFolder(id, nom) { this._un(await sb.from("dossiers").update({ nom }).eq("id", id).select()); },
+      async moveFolder(id, parent) { this._un(await sb.from("dossiers").update({ parent_id: parent }).eq("id", id).select()); },
+      async deleteFolder(id) {
+        const { error } = await sb.from("dossiers").delete().eq("id", id);
+        if (error) throw new Error(/foreign key|violates/i.test(error.message) ? "Le dossier doit être vide pour être supprimé." : error.message);
+      },
+      async uploadFile(cid, dossier, file) {
+        const path = `canal/${cid}/fichiers/${uid()}-${file.name.replace(/[^\w.\-]+/g, "_")}`;
+        ok(await sb.storage.from("fichiers").upload(path, file));
+        const { error } = await sb.from("fichiers").insert({ channel_id: cid, dossier_id: dossier, nom: file.name, path, taille: file.size, auteur: profil.id });
+        if (error) { await sb.storage.from("fichiers").remove([path]); throw new Error(error.message); }
+      },
+      async renameFile(id, nom) { this._un(await sb.from("fichiers").update({ nom }).eq("id", id).select()); },
+      async moveFile(id, dossier) { this._un(await sb.from("fichiers").update({ dossier_id: dossier }).eq("id", id).select()); },
+      async deleteFile(id) {
+        const rows = this._un(await sb.from("fichiers").delete().eq("id", id).select());
+        if (rows[0] && rows[0].path) await sb.storage.from("fichiers").remove([rows[0].path]);
+      },
+      // Une modification refusée par les règles ne renvoie aucune ligne (sans erreur) : on la signale.
+      _un({ data, error }) {
+        if (error) throw new Error(error.message);
+        if (!data || !data.length) throw new Error("Vous ne pouvez modifier que ce que vous avez ajouté.");
+        return data;
+      },
       async setMembership(cid, userId, on) {
         if (on) ok(await sb.from("channel_members").upsert({ channel_id: cid, user_id: userId }));
         else ok(await sb.from("channel_members").delete().eq("channel_id", cid).eq("user_id", userId));
@@ -301,6 +373,8 @@
         sb.channel("op-live")
           .on("postgres_changes", { event: "*", schema: "public", table: "messages" }, f)
           .on("postgres_changes", { event: "*", schema: "public", table: "announcements" }, f)
+          .on("postgres_changes", { event: "*", schema: "public", table: "dossiers" }, f)
+          .on("postgres_changes", { event: "*", schema: "public", table: "fichiers" }, f)
           .subscribe();
         sb.auth.onAuthStateChange((evt) => { if (evt === "SIGNED_IN" || evt === "SIGNED_OUT") f("auth"); });
       },
@@ -506,7 +580,7 @@
   async function viewCanal(main, cid) {
     const c = state.channels.find((x) => x.id === cid);
     if (!c) { main.innerHTML = `<p class="m-empty">Ce canal n'existe pas ou vous n'y avez pas accès.</p>`; return; }
-    const msgs = await api.listMessages(cid);
+    const [msgs, dossiers, fichiers] = await Promise.all([api.listMessages(cid), api.listFolders(cid), api.listFiles(cid)]);
     const fileMap = {}; msgs.forEach((m) => (fileMap[m.id] = m.fichier));
     const files = msgs.filter((m) => m.fichier).reverse();
     let lastDay = "";
@@ -527,27 +601,25 @@
         <div><p class="kicker">${c.tous ? "Canal ouvert à tous les membres" : "Canal privé"}</p><h1 class="m-h1">${esc(c.nom)}</h1><p class="m-muted">${esc(c.description)}</p></div>
         <div class="m-tabs" role="tablist">
           <button role="tab" aria-selected="${state.tab === "messages"}" data-tab="messages">Messages</button>
-          <button role="tab" aria-selected="${state.tab === "fichiers"}" data-tab="fichiers">Fichiers <span class="m-count">${files.length}</span></button>
+          <button role="tab" aria-selected="${state.tab === "fichiers"}" data-tab="fichiers">Fichiers <span class="m-count">${fichiers.length + files.length}</span></button>
         </div>
       </div>
       ${state.tab === "messages" ? `
         <div class="m-card m-thread" id="thread">${thread || '<p class="m-empty">Aucun message. Lancez la conversation!</p>'}</div>
         <form class="m-card m-composer" id="msg-form">
-          <label class="m-attach" title="Joindre un fichier">${ic("clip")}<input type="file" id="msg-file" hidden></label>
+          <label class="m-attach" title="Joindre un fichier" aria-label="Joindre un fichier">${ic("clip")}<input type="file" id="msg-file" hidden></label>
           <div class="m-composer-input">
             <span class="m-file-pending" id="msg-file-name" hidden></span>
             <textarea id="msg-text" rows="1" placeholder="Écrire dans ${esc(c.nom)}…" aria-label="Message"></textarea>
           </div>
           <button class="m-send" type="submit" aria-label="Envoyer">${ic("send")}</button>
-        </form>` : `
-        <div class="m-card m-files">
-          ${files.length ? files.map((m) => `<div class="m-file-row">${fileChip(m.fichier, m.id)}<span class="m-muted">${esc(nomDe(m.auteur))} · ${quand(m.date)}</span></div>`).join("") : '<p class="m-empty">Aucun fichier partagé dans ce canal.</p>'}
-        </div>`}`;
+        </form>` : `<div class="m-card m-explorer" id="explorer"></div>`}`;
     wireFiles(main, fileMap);
     main.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { state.tab = b.dataset.tab; route(); }));
     main.querySelectorAll("[data-del-msg]").forEach((b) => b.addEventListener("click", async () => {
       if (!confirm("Supprimer ce message?")) return; await api.deleteMessage(b.dataset.delMsg); route();
     }));
+    if (state.tab === "fichiers") explorer(document.getElementById("explorer"), c, dossiers, fichiers, files);
     const th = document.getElementById("thread"); if (th) th.scrollTop = th.scrollHeight;
     const form = document.getElementById("msg-form");
     if (form) {
@@ -566,6 +638,195 @@
       ta.focus();
     }
     await api.markRead(cid); state.unread[cid] = 0; refreshBadges();
+  }
+
+  /* ---------- Explorateur de fichiers ---------- */
+
+  const PJ = "__pj"; // dossier virtuel : pièces jointes des messages
+  state.dossier = {};
+  const extIcon = (nom) => {
+    const e = (nom.split(".").pop() || "").toLowerCase();
+    if (["jpg", "jpeg", "png", "gif", "webp", "heic"].includes(e)) return "image";
+    if (["xls", "xlsx", "csv", "ods"].includes(e)) return "sheet";
+    return "file";
+  };
+  const dateCourte = (iso) => { const d = new Date(iso); return `${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`; };
+
+  function explorer(box, canal, dossiers, fichiers, pieces) {
+    const cid = canal.id;
+    let cur = state.dossier[cid] ?? null;
+    if (cur && cur !== PJ && !dossiers.some((d) => d.id === cur)) cur = state.dossier[cid] = null;
+    const byId = Object.fromEntries(dossiers.map((d) => [d.id, d]));
+    const chemin = (id) => { const out = []; while (id && byId[id]) { out.unshift(byId[id]); id = byId[id].parent; } return out; };
+    const peut = (x) => isAdmin() || (state.me && x.auteur === state.me.id);
+    const tri = (a, b) => a.nom.localeCompare(b.nom, "fr", { numeric: true, sensitivity: "base" });
+    const contenu = (id) => dossiers.filter((d) => d.parent === id).length + fichiers.filter((f) => f.dossier === id).length;
+    const nomCourant = cur === PJ ? "Pièces jointes des messages" : cur ? byId[cur].nom : "Fichiers";
+
+    let sousDossiers = [], items = [];
+    if (cur === PJ) items = pieces.map((m) => ({ id: m.id, nom: m.fichier.nom, taille: m.fichier.taille, auteur: m.auteur, date: m.date, _f: m.fichier, pj: true }));
+    else { sousDossiers = dossiers.filter((d) => d.parent === cur).sort(tri); items = fichiers.filter((f) => f.dossier === cur).sort(tri); }
+
+    const crumbs = [`<button type="button" class="x-crumb" data-go="">${ic("folder")} Fichiers</button>`]
+      .concat(cur === PJ ? [`<span class="x-crumb is-here">Pièces jointes des messages</span>`]
+        : chemin(cur).map((d, n, arr) => n === arr.length - 1 ? `<span class="x-crumb is-here">${esc(d.nom)}</span>` : `<button type="button" class="x-crumb" data-go="${d.id}">${esc(d.nom)}</button>`))
+      .join('<span class="x-sep">›</span>');
+
+    const ligneDossier = (d) => `
+      <div class="x-row is-dir" data-open="${d.id}" tabindex="0" role="button" aria-label="Ouvrir le dossier ${esc(d.nom)}">
+        <span class="x-name">${ic("folder", "i x-ico is-dir")}<span>${esc(d.nom)}</span></span>
+        <span class="x-col x-who">${esc(nomDe(d.auteur))}</span>
+        <span class="x-col x-when">${dateCourte(d.date)}</span>
+        <span class="x-col x-size">${contenu(d.id) ? `${contenu(d.id)} élément${contenu(d.id) > 1 ? "s" : ""}` : "Vide"}</span>
+        <span class="x-acts">${peut(d) ? `
+          <button type="button" class="x-act" data-rename-dir="${d.id}" title="Renommer">${ic("pencil")}</button>
+          <button type="button" class="x-act" data-move-dir="${d.id}" title="Déplacer">${ic("move")}</button>
+          <button type="button" class="x-act is-danger" data-del-dir="${d.id}" title="Supprimer">${ic("trash")}</button>` : ""}</span>
+      </div>`;
+    const ligneFichier = (f) => `
+      <div class="x-row">
+        <button type="button" class="x-name x-dl" data-dl="${f.id}" title="Télécharger">${ic(extIcon(f.nom), "i x-ico")}<span>${esc(f.nom)}</span></button>
+        <span class="x-col x-who">${esc(nomDe(f.auteur))}</span>
+        <span class="x-col x-when">${dateCourte(f.date)}</span>
+        <span class="x-col x-size">${taille(f.taille)}</span>
+        <span class="x-acts">
+          <button type="button" class="x-act" data-dl="${f.id}" title="Télécharger">${ic("download")}</button>
+          ${!f.pj && peut(f) ? `
+          <button type="button" class="x-act" data-rename-file="${f.id}" title="Renommer">${ic("pencil")}</button>
+          <button type="button" class="x-act" data-move-file="${f.id}" title="Déplacer">${ic("move")}</button>
+          <button type="button" class="x-act is-danger" data-del-file="${f.id}" title="Supprimer">${ic("trash")}</button>` : ""}
+        </span>
+      </div>`;
+    const lignePJ = cur === null && pieces.length ? `
+      <div class="x-row is-dir is-virtual" data-open="${PJ}" tabindex="0" role="button" aria-label="Ouvrir les pièces jointes des messages">
+        <span class="x-name">${ic("clip", "i x-ico is-virtual")}<span>Pièces jointes des messages</span></span>
+        <span class="x-col x-who">Automatique</span><span class="x-col x-when"></span>
+        <span class="x-col x-size">${pieces.length} élément${pieces.length > 1 ? "s" : ""}</span><span class="x-acts"></span>
+      </div>` : "";
+
+    const vide = !sousDossiers.length && !items.length && !lignePJ;
+    box.innerHTML = `
+      <div class="x-bar">
+        <nav class="x-crumbs" aria-label="Emplacement">${crumbs}</nav>
+        ${cur === PJ ? "" : `<div class="x-tools">
+          <button type="button" class="btn btn-ghost-dark x-btn" id="x-newdir">${ic("folderplus")} Nouveau dossier</button>
+          <label class="btn x-btn">${ic("upload")} Ajouter des fichiers<input type="file" id="x-up" multiple hidden></label>
+        </div>`}
+      </div>
+      <div class="x-list" id="x-drop">
+        <div class="x-row x-head" aria-hidden="true"><span class="x-name">Nom</span><span class="x-col x-who">Ajouté par</span><span class="x-col x-when">Date</span><span class="x-col x-size">Taille</span><span class="x-acts"></span></div>
+        ${cur ? `<div class="x-row is-dir is-up" data-go="${cur === PJ ? "" : byId[cur].parent || ""}" tabindex="0" role="button" aria-label="Dossier parent"><span class="x-name">${ic("back", "i x-ico")}<span>..</span></span></div>` : ""}
+        ${lignePJ}${sousDossiers.map(ligneDossier).join("")}${items.map(ligneFichier).join("")}
+        ${vide ? `<div class="x-empty">${ic("upload")}<p><strong>Ce dossier est vide.</strong><br>Glissez des fichiers ici, ou utilisez « Ajouter des fichiers ».</p></div>` : ""}
+        <div class="x-drophint">${ic("upload")} Déposer dans « ${esc(nomCourant)} »</div>
+      </div>`;
+
+    const aller = (id) => { state.dossier[cid] = id || null; explorer(box, canal, dossiers, fichiers, pieces); };
+    const refaire = async (fn, msg) => { try { await fn(); if (msg) toast(`${ic("check")} ${msg}`, "ok"); } catch (err) { toast(esc(err.message), "err"); } route(); };
+    const trouve = (id) => items.find((x) => x.id === id);
+
+    box.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => aller(b.dataset.go)));
+    box.querySelectorAll("[data-open]").forEach((r) => {
+      r.addEventListener("click", (e) => { if (!e.target.closest(".x-act")) aller(r.dataset.open); });
+      r.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === r) aller(r.dataset.open); });
+    });
+    box.querySelectorAll(".is-up").forEach((r) => r.addEventListener("keydown", (e) => { if (e.key === "Enter") aller(r.dataset.go); }));
+    box.querySelectorAll("[data-dl]").forEach((b) => b.addEventListener("click", async () => {
+      const f = trouve(b.dataset.dl); if (!f) return;
+      try {
+        const url = await api.fileUrl(f.pj ? f._f : f);
+        const a = document.createElement("a"); a.href = url; a.download = f.nom; a.target = "_blank"; a.rel = "noopener";
+        document.body.appendChild(a); a.click(); a.remove();
+      } catch (err) { toast(esc(err.message), "err"); }
+    }));
+
+    const nb = document.getElementById("x-newdir");
+    if (nb) nb.addEventListener("click", async () => {
+      const nom = (prompt(`Nom du nouveau dossier dans « ${nomCourant} » :`) || "").trim();
+      if (nom) refaire(() => api.createFolder(cid, cur, nom), `Dossier « ${esc(nom)} » créé.`);
+    });
+    const envoyer = async (liste) => {
+      if (cur === PJ || !liste.length) return;
+      const trop = liste.filter((f) => f.size > 25 * 1048576);
+      if (trop.length) toast(`${trop.length} fichier(s) de plus de 25 Mo ignoré(s).`, "err");
+      const bons = liste.filter((f) => f.size <= 25 * 1048576);
+      if (!bons.length) return;
+      box.classList.add("is-busy");
+      let n = 0;
+      for (const f of bons) {
+        toast(`Envoi de ${esc(f.name)} (${++n}/${bons.length})…`);
+        try { await api.uploadFile(cid, cur, f); } catch (err) { toast(`${esc(f.name)} : ${esc(err.message)}`, "err"); }
+      }
+      box.classList.remove("is-busy");
+      toast(`${ic("check")} ${bons.length > 1 ? `${bons.length} fichiers ajoutés` : "Fichier ajouté"} dans « ${esc(nomCourant)} ».`, "ok");
+      route();
+    };
+    const up = document.getElementById("x-up");
+    if (up) up.addEventListener("change", () => envoyer([...up.files]));
+
+    // Glisser-déposer
+    const zone = document.getElementById("x-drop");
+    if (cur !== PJ) {
+      let compte = 0;
+      zone.addEventListener("dragenter", (e) => { if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); compte++; zone.classList.add("is-over"); } });
+      zone.addEventListener("dragover", (e) => { if ([...e.dataTransfer.types].includes("Files")) e.preventDefault(); });
+      zone.addEventListener("dragleave", () => { if (--compte <= 0) { compte = 0; zone.classList.remove("is-over"); } });
+      zone.addEventListener("drop", (e) => { e.preventDefault(); compte = 0; zone.classList.remove("is-over"); envoyer([...e.dataTransfer.files]); });
+    }
+
+    box.querySelectorAll("[data-rename-dir]").forEach((b) => b.addEventListener("click", () => {
+      const d = byId[b.dataset.renameDir]; const nom = (prompt("Nouveau nom du dossier :", d.nom) || "").trim();
+      if (nom && nom !== d.nom) refaire(() => api.renameFolder(d.id, nom), "Dossier renommé.");
+    }));
+    box.querySelectorAll("[data-del-dir]").forEach((b) => b.addEventListener("click", () => {
+      const d = byId[b.dataset.delDir];
+      if (contenu(d.id)) { toast("Videz d'abord ce dossier (déplacez ou supprimez son contenu).", "err"); return; }
+      if (confirm(`Supprimer le dossier « ${d.nom} »?`)) refaire(() => api.deleteFolder(d.id), "Dossier supprimé.");
+    }));
+    box.querySelectorAll("[data-move-dir]").forEach((b) => b.addEventListener("click", async () => {
+      const d = byId[b.dataset.moveDir];
+      const interdit = new Set([d.id]); let ajout = true;
+      while (ajout) { ajout = false; dossiers.forEach((x) => { if (x.parent && interdit.has(x.parent) && !interdit.has(x.id)) { interdit.add(x.id); ajout = true; } }); }
+      const dest = await choisirDossier(`Déplacer le dossier « ${d.nom} »`, dossiers.filter((x) => !interdit.has(x.id)), chemin, d.parent);
+      if (dest !== undefined && dest !== d.parent) refaire(() => api.moveFolder(d.id, dest), "Dossier déplacé.");
+    }));
+    box.querySelectorAll("[data-rename-file]").forEach((b) => b.addEventListener("click", () => {
+      const f = trouve(b.dataset.renameFile); const nom = (prompt("Nouveau nom du fichier :", f.nom) || "").trim();
+      if (nom && nom !== f.nom) refaire(() => api.renameFile(f.id, nom), "Fichier renommé.");
+    }));
+    box.querySelectorAll("[data-move-file]").forEach((b) => b.addEventListener("click", async () => {
+      const f = trouve(b.dataset.moveFile);
+      const dest = await choisirDossier(`Déplacer « ${f.nom} »`, dossiers, chemin, f.dossier);
+      if (dest !== undefined && dest !== f.dossier) refaire(() => api.moveFile(f.id, dest), "Fichier déplacé.");
+    }));
+    box.querySelectorAll("[data-del-file]").forEach((b) => b.addEventListener("click", () => {
+      const f = trouve(b.dataset.delFile);
+      if (confirm(`Supprimer « ${f.nom} »? Cette action est définitive.`)) refaire(() => api.deleteFile(f.id), "Fichier supprimé.");
+    }));
+  }
+
+  // Fenêtre de choix d'un dossier de destination. Renvoie l'id, null (racine) ou undefined (annulé).
+  function choisirDossier(titre, dossiers, chemin, actuel) {
+    const options = [{ id: null, label: "Fichiers (racine du canal)" }].concat(
+      dossiers.map((d) => ({ id: d.id, label: chemin(d.id).map((x) => x.nom).join(" › ") }))
+        .sort((a, b) => a.label.localeCompare(b.label, "fr", { numeric: true })));
+    return new Promise((res) => {
+      const m = document.createElement("div");
+      m.className = "m-modal";
+      m.innerHTML = `<div class="m-modal-box" role="dialog" aria-modal="true" aria-labelledby="cd-t">
+        <h2 id="cd-t">${ic("move")} ${esc(titre)}</h2>
+        <div class="x-pick">${options.map((o, n) => `<label class="x-pick-row${o.id === actuel ? " is-current" : ""}">
+          <input type="radio" name="cd" value="${n}"${o.id === actuel ? " checked" : ""}>${ic("folder")}<span>${esc(o.label)}</span>${o.id === actuel ? '<small>actuel</small>' : ""}</label>`).join("")}</div>
+        <div class="m-modal-actions"><button class="btn" type="button" id="cd-ok">Déplacer ici</button><button class="m-link" type="button" id="cd-no">Annuler</button></div>
+      </div>`;
+      document.body.appendChild(m);
+      const fin = (v) => { m.remove(); res(v); };
+      m.querySelector("#cd-no").addEventListener("click", () => fin(undefined));
+      m.addEventListener("click", (e) => { if (e.target === m) fin(undefined); });
+      m.querySelector("#cd-ok").addEventListener("click", () => {
+        const r = m.querySelector("input[name=cd]:checked"); fin(r ? options[Number(r.value)].id : undefined);
+      });
+    });
   }
 
   /* ---------- Profil ---------- */

@@ -165,6 +165,13 @@ on your free plan, skip this; the default English email works.
 
 ---
 
+## Updates
+
+When a new feature needs database changes, it comes with a `supabase/migration-…sql` file. Run it once like
+step 2 (SQL Editor → New query → paste → Run). It's safe to run again.
+
+- `migration-2-dossiers.sql`: file explorer with folders (Fichiers tab).
+
 ## Step 7 — Putting it online (when the board says yes)
 
 1. Copy the `membres/` folder (with your filled `config.js`) and the `.github/` folder into the repo, commit.
